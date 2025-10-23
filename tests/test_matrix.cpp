@@ -1,12 +1,15 @@
 #include <cassert>
 #include <iostream>
-#include "mathlib.h"
+#include "../include/mathlib.h"
 
 int main()
 {
-	mathlib::Matrix<int, 3, 3> matrix;
+	mathlib::Matrix<int> matrix(3, 3);
 
-	assert(matrix.get_size() == 9);
+	assert(matrix.rows() == 3);
+	assert(matrix.cols() == 3);
+	assert(matrix.size() == 9);
+	assert(matrix.is_square());
 
 	std::cout << "Matrix tests finished successfully" << std::endl;
 	return 0;
